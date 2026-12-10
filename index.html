@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VERRA — Clinical Botanical Skincare</title>
+  <meta name="description" content="Minimalist, dermatologically-inspired clinical botanical skincare. Shop cleansers, moisturizers, active serums, toners, and build your personalized 4-step routine.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar" role="region" aria-label="Promotions">
+    <div class="container announcement-inner">
+      <button type="button" class="announcement-nav" id="announcePrev" aria-label="Previous announcement">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <p class="announcement-text" id="announcementText">
+        Complimentary shipping on orders over $75.
+        <a href="#categories" class="announcement-link">Explore catalog</a>
+      </p>
+      <button type="button" class="announcement-nav" id="announceNext" aria-label="Next announcement">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <div class="header-inner">
+        <div class="header-left">
+          <button type="button" class="mobile-menu-btn" id="openMobileMenu" aria-label="Open navigation menu" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <a href="#top" class="brand-logo" aria-label="VERRA Home">
+            <span class="brand-wordmark">VERRA</span>
+            <span class="brand-sub">Clinical Botanicals</span>
+          </a>
+        </div>
+
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a href="#shop-all" class="nav-link" data-nav-filter="all">Shop All</a>
+          <a href="#categories" class="nav-link">Categories</a>
+          <a href="#concerns" class="nav-link">Skin Concerns</a>
+          <a href="#routine-builder" class="nav-link">Routines</a>
+          <a href="#ingredients" class="nav-link">Ingredients</a>
+          <a href="#about" class="nav-link">About</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="search-wrapper" id="desktopSearchWrap">
+            <div class="search-input-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" class="search-input" id="desktopSearchInput" placeholder="Search serums, ceramides, SPF" aria-label="Search skincare products" autocomplete="off">
+              <button type="button" class="search-clear" id="desktopSearchClear" aria-label="Clear search">&times;</button>
+            </div>
+            <div class="search-dropdown" id="desktopSearchDropdown" role="listbox" aria-label="Search suggestions"></div>
+          </div>
+
+          <button type="button" class="icon-btn" id="openAccountBtn" aria-label="Skin profile and account">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </button>
+
+          <button type="button" class="icon-btn" id="openCartBtn" aria-label="Open shopping bag">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span class="cart-badge" id="headerCartCount">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Live Search Bar -->
+      <div class="mobile-search-bar">
+        <div class="search-wrapper" id="mobileSearchWrap">
+          <div class="search-input-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" class="search-input" id="mobileSearchInput" placeholder="Search cleansers, actives, skin type..." aria-label="Search skincare products on mobile" autocomplete="off">
+            <button type="button" class="search-clear" id="mobileSearchClear" aria-label="Clear mobile search">&times;</button>
+          </div>
+          <div class="search-dropdown" id="mobileSearchDropdown" role="listbox" aria-label="Mobile search suggestions"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-context">
+            <span class="hero-dot" aria-hidden="true"></span>
+            <span>Dermatologist-formulated &middot; Fragrance-free &amp; non-comedogenic</span>
+          </div>
+          <h1 class="hero-title">Formulated for calm, resilient skin.</h1>
+          <p class="hero-subtitle">
+            Targeted clinical actives suspended in soothing botanical emulsions. Every VERRA formula discloses exact percentages, pH balance, and texture profiles so your daily ritual remains effortless and predictable.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#shop-all" class="btn btn-primary" id="heroBestSellersBtn">Shop Best Sellers</a>
+            <a href="#routine-builder" class="btn btn-secondary">Build Your Routine</a>
+          </div>
+
+          <!-- Skin-Type Quick Selector -->
+          <div class="skin-selector-box" aria-label="Skin type quick selector">
+            <div class="skin-selector-header">
+              <span class="skin-selector-label">Select your skin type</span>
+              <span class="skin-selector-hint">Filters formulations across the catalog</span>
+            </div>
+            <div class="skin-pills" id="heroSkinPills" role="group" aria-label="Skin type filter">
+              <button type="button" class="pill-btn is-active" data-skin="all">All Skin Types</button>
+              <button type="button" class="pill-btn" data-skin="Oily">Oily</button>
+              <button type="button" class="pill-btn" data-skin="Dry">Dry</button>
+              <button type="button" class="pill-btn" data-skin="Sensitive">Sensitive</button>
+              <button type="button" class="pill-btn" data-skin="Combination">Combination</button>
+            </div>
+            <div class="skin-selector-feedback" id="heroSkinFeedback">
+              <span>Showing <strong>20 clinical formulations</strong> across 5 categories.</span>
+              <a href="#shop-all" class="text-link">Jump to matches</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame">
+            <div class="hero-artwork" id="heroArtwork">
+              <!-- Populated with bespoke SVG editorial still-life composition or generated photo -->
+            </div>
+            <div class="hero-floating-card">
+              <div>
+                <div class="hero-float-meta">No. 1 Clinical Best Seller &middot; 10% Niacinamide</div>
+                <div class="hero-float-title">Clarity Balance Serum</div>
+                <div class="hero-float-sub">Refines pores &amp; calms excess sebum &middot; pH 5.6</div>
+              </div>
+              <button type="button" class="btn btn-sage btn-sm" id="heroQuickAddBtn">Add &middot; $42</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust & Clinical Standards Strip -->
+    <section class="trust-strip" aria-label="Clinical guarantees">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <div class="trust-title">Dermatologist Tested</div>
+            <div class="trust-desc">Patch-tested on reactive &amp; compromised barriers</div>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v5l-4.5 9A2 2 0 0 0 7.3 20h9.4a2 2 0 0 0 1.8-3L14 8V3"/></svg>
+          </div>
+          <div>
+            <div class="trust-title">Disclosed Active %</div>
+            <div class="trust-desc">Evidence-backed clinical concentrations on every label</div>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+          </div>
+          <div>
+            <div class="trust-title">Botanical &amp; Vegan</div>
+            <div class="trust-desc">Zero synthetic fragrance, essential oils, or drying alcohols</div>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <div>
+            <div class="trust-title">Complimentary Shipping $75+</div>
+            <div class="trust-desc">45-day skin compatibility guarantee on every order</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop by Category & Filterable Product Catalog -->
+    <section class="section-block" id="categories">
+      <div class="container">
+        <div class="section-header" id="shop-all">
+          <div>
+            <h2 class="section-heading">Shop by Category</h2>
+            <p class="section-lead">
+              Organized around your daily skin architecture—from barrier-safe cleansing to targeted active serums and restorative treatments.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="showAllCategoriesBtn">View All 5 Categories</button>
+        </div>
+
+        <!-- Interactive Category Cards -->
+        <div class="category-cards-row" id="categoryCardsRow" role="tablist" aria-label="Product categories"></div>
+
+        <!-- Filter & Sort Toolbar -->
+        <div class="catalog-toolbar" aria-label="Catalog filters">
+          <div class="toolbar-group" id="toolbarSkinPills">
+            <span class="toolbar-label">Skin Type:</span>
+            <button type="button" class="pill-btn is-active" data-skin="all">All</button>
+            <button type="button" class="pill-btn" data-skin="Oily">Oily</button>
+            <button type="button" class="pill-btn" data-skin="Dry">Dry</button>
+            <button type="button" class="pill-btn" data-skin="Sensitive">Sensitive</button>
+            <button type="button" class="pill-btn" data-skin="Combination">Combination</button>
+          </div>
+
+          <div class="toolbar-group">
+            <label for="textureFilterSelect" class="sr-only">Filter by texture</label>
+            <select id="textureFilterSelect" class="filter-select">
+              <option value="all">All Textures</option>
+              <option value="Gel">Gel</option>
+              <option value="Cream">Cream / Milk</option>
+              <option value="Foam">Foaming</option>
+              <option value="Oil">Oil / Balm</option>
+              <option value="Serum">Active Serum</option>
+              <option value="Toner">Toner / Essence</option>
+              <option value="Treatment">Treatment / SPF</option>
+            </select>
+
+            <label for="sortSelect" class="sr-only">Sort products</label>
+            <select id="sortSelect" class="filter-select">
+              <option value="featured">Sort: Featured</option>
+              <option value="rating">Sort: Highest Rated</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+
+            <span class="results-summary" id="resultsSummary">20 products</span>
+          </div>
+        </div>
+
+        <!-- Dynamic 5-Category Product Sections -->
+        <div class="category-sections" id="catalogSections"></div>
+      </div>
+    </section>
+
+    <!-- Skin Concern & 4-Step Routine Builder -->
+    <section class="section-block routine-section" id="concerns">
+      <div class="container" id="routine-builder">
+        <div class="section-header">
+          <div>
+            <h2 class="section-heading">Skin Concern &amp; Routine Builder</h2>
+            <p class="section-lead">
+              Select your primary skin concern to generate a dermatologist-balanced 4-step regimen. Customize any step and save 15% on the complete routine.
+            </p>
+          </div>
+        </div>
+
+        <!-- Concern Filter Pills -->
+        <div class="concern-tabs" id="concernTabs" role="tablist" aria-label="Skin concerns"></div>
+
+        <!-- 4-Step Routine Grid + Bundle Summary -->
+        <div class="routine-layout">
+          <div class="routine-steps-grid" id="routineStepsGrid"></div>
+
+          <aside class="routine-summary-card" aria-label="Routine summary">
+            <h3 class="routine-summary-title" id="routineSummaryTitle">Acne &amp; Blemishes Regimen</h3>
+            <p class="routine-summary-desc" id="routineSummaryDesc">
+              Unclogs congested pores, balances excess sebum, and reinforces the lipid barrier without stripping.
+            </p>
+
+            <div class="routine-breakdown">
+              <div class="breakdown-row">
+                <span>4-Step Regimen Retail</span>
+                <span id="routineRetailPrice">$158.00</span>
+              </div>
+              <div class="breakdown-row is-discount">
+                <span>Routine Builder Savings (15%)</span>
+                <span id="routineSavings">-$23.70</span>
+              </div>
+              <div class="breakdown-row is-total">
+                <span>Bundle Total</span>
+                <span id="routineFinalPrice">$134.30</span>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-full" id="addRoutineBtn">
+              Add Complete Routine to Bag
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Ingredients & Brand Philosophy -->
+    <section class="section-block" id="ingredients">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-heading">Clinical Actives, Quiet Delivery</h2>
+            <p class="section-lead">
+              We pair standardized botanical extracts with bio-identical barrier lipids so high-potency actives perform without irritation.
+            </p>
+          </div>
+        </div>
+
+        <div class="ingredients-grid">
+          <article class="ingredient-card">
+            <span class="ingredient-pct">10% Standardized</span>
+            <h3 class="ingredient-name">Niacinamide (B3)</h3>
+            <p class="ingredient-role">
+              Minimizes visible pore appearance, regulates daytime oil production, and supports natural ceramide synthesis for calm, even tone.
+            </p>
+          </article>
+          <article class="ingredient-card">
+            <span class="ingredient-pct">5-Lipid Ratio</span>
+            <h3 class="ingredient-name">Bio-Ceramides</h3>
+            <p class="ingredient-role">
+              Ceramides NP, AP, and EOP combined with cholesterol and fatty acids to seal micro-fissures in dry or sensitized skin barriers.
+            </p>
+          </article>
+          <article class="ingredient-card">
+            <span class="ingredient-pct">0.5% Cold-Pressed</span>
+            <h3 class="ingredient-name">Bakuchiol</h3>
+            <p class="ingredient-role">
+              A plant-derived retinol alternative clinically shown to improve firmness and fine lines without flaking or sun sensitivity.
+            </p>
+          </article>
+          <article class="ingredient-card">
+            <span class="ingredient-pct">15% Stabilized</span>
+            <h3 class="ingredient-name">L-Ascorbic Acid</h3>
+            <p class="ingredient-role">
+              Paired with ferulic acid and vitamin E at pH 3.3 to brighten stubborn hyperpigmentation and shield against oxidative stress.
+            </p>
+          </article>
+        </div>
+
+        <!-- Editorial About Panel -->
+        <div class="about-panel" id="about">
+          <div>
+            <h2 class="about-quote">Skincare shouldn&rsquo;t require guesswork or ten overlapping steps.</h2>
+            <p class="about-body">
+              Founded by cosmetic chemists and clinical estheticians, VERRA strips away filler botanicals, heavy perfumes, and inflated packaging. Every cleanser, toner, serum, moisturizer, and treatment is stress-tested for pH harmony so steps layer seamlessly morning and night.
+            </p>
+            <a href="#routine-builder" class="btn btn-secondary">Design Your 4-Step Routine</a>
+          </div>
+          <div class="about-metrics">
+            <div class="metric-box">
+              <div class="metric-val">98%</div>
+              <div class="metric-lbl">Reported calmer skin redness within 14 days</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val">0%</div>
+              <div class="metric-lbl">Synthetic fragrance, sulfates, or parabens</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val">100%</div>
+              <div class="metric-lbl">Recyclable frosted glass &amp; FSC cartons</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">VERRA</div>
+          <p class="footer-copy">
+            Minimalist, dermatologically-inspired formulations crafted for long-term barrier resilience and visible clarity.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Shop Categories</h4>
+          <ul class="footer-links">
+            <li><a href="#cat-cleansers">Cleansers (الغسولات)</a></li>
+            <li><a href="#cat-moisturizers">Moisturizers (المرطبات)</a></li>
+            <li><a href="#cat-serums">Serums (السيرومات)</a></li>
+            <li><a href="#cat-toners">Toners &amp; Essences (التونر والإيسنس)</a></li>
+            <li><a href="#cat-treatments">Creams &amp; Treatments (الكريمات والعلاجات)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Guidance &amp; Care</h4>
+          <ul class="footer-links">
+            <li><a href="#concerns">Shop by Skin Concern</a></li>
+            <li><a href="#routine-builder">4-Step Routine Builder</a></li>
+            <li><a href="#ingredients">Ingredient Glossary</a></li>
+            <li><a href="#about">Our Clinical Standards</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Clinical Journal</h4>
+          <p class="footer-copy">
+            Receive formulation notes, seasonal barrier guides, and early access to small-batch releases.
+          </p>
+          <form class="newsletter-form" id="newsletterForm">
+            <label for="newsletterEmail" class="sr-only">Email address</label>
+            <input type="email" id="newsletterEmail" class="newsletter-input" placeholder="you@domain.com" required>
+            <button type="submit" class="btn btn-sage btn-sm">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 VERRA Clinical Botanicals. All rights reserved.</span>
+        <span>Dermatologist tested &middot; Cruelty-free &middot; 45-day guarantee</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Backdrop -->
+  <div class="backdrop" id="uiBackdrop" aria-hidden="true"></div>
+
+  <!-- Mobile Navigation Drawer -->
+  <aside class="drawer is-left" id="mobileNavDrawer" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="drawer-title">Menu</span>
+      <button type="button" class="close-btn" id="closeMobileMenu" aria-label="Close navigation menu">&times;</button>
+    </div>
+    <nav class="drawer-body" aria-label="Mobile links">
+      <a href="#shop-all" class="nav-link mobile-nav-link">Shop All</a>
+      <a href="#categories" class="nav-link mobile-nav-link">Categories</a>
+      <a href="#cat-cleansers" class="nav-link mobile-nav-link">&nbsp;&nbsp;1. Cleansers (الغسولات)</a>
+      <a href="#cat-moisturizers" class="nav-link mobile-nav-link">&nbsp;&nbsp;2. Moisturizers (المرطبات)</a>
+      <a href="#cat-serums" class="nav-link mobile-nav-link">&nbsp;&nbsp;3. Serums (السيرومات)</a>
+      <a href="#cat-toners" class="nav-link mobile-nav-link">&nbsp;&nbsp;4. Toners &amp; Essences (التونر والإيسنس)</a>
+      <a href="#cat-treatments" class="nav-link mobile-nav-link">&nbsp;&nbsp;5. Creams &amp; Treatments (الكريمات والعلاجات)</a>
+      <a href="#concerns" class="nav-link mobile-nav-link">Skin Concerns</a>
+      <a href="#routine-builder" class="nav-link mobile-nav-link">4-Step Routine Builder</a>
+      <a href="#ingredients" class="nav-link mobile-nav-link">Ingredients</a>
+      <a href="#about" class="nav-link mobile-nav-link">About VERRA</a>
+    </nav>
+  </aside>
+
+  <!-- Slide-over Cart Drawer -->
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping bag" aria-hidden="true">
+    <div class="drawer-header">
+      <h2 class="drawer-title">Your Bag (<span id="drawerCartCount">0</span>)</h2>
+      <button type="button" class="close-btn" id="closeCartBtn" aria-label="Close shopping bag">&times;</button>
+    </div>
+
+    <div class="shipping-progress-box">
+      <p class="shipping-text" id="shippingText">Add <strong>$75.00</strong> more for complimentary shipping.</p>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="75" aria-valuenow="0" id="shippingProgressBar">
+        <div class="progress-fill" id="shippingProgressFill"></div>
+      </div>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer"></div>
+
+    <div class="drawer-footer">
+      <div class="cart-totals">
+        <div class="cart-row">
+          <span>Shipping</span>
+          <span id="cartShippingVal">$8.00</span>
+        </div>
+        <div class="cart-row is-main">
+          <span>Subtotal</span>
+          <span id="cartSubtotalVal">$0.00</span>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary btn-full" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Quick View / Product Detail Modal -->
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle" aria-hidden="true">
+    <div class="modal-grid">
+      <div class="modal-media" id="modalMedia"></div>
+      <div class="modal-body">
+        <button type="button" class="close-btn modal-close" id="closeProductModal" aria-label="Close product details">&times;</button>
+        <div class="product-meta-row" style="padding-right: 40px;">
+          <span class="product-texture" id="modalTexture"></span>
+          <span class="product-rating" id="modalRating"></span>
+        </div>
+        <h2 class="product-title" id="modalProductTitle" style="font-size: 30px; margin-bottom: 8px;"></h2>
+        <p class="product-benefit" id="modalDescription" style="font-size: 14px;"></p>
+
+        <div class="skin-selector-box" style="margin-bottom: 16px; padding: 14px;">
+          <div style="font-size: 12.5px; font-weight: 600; margin-bottom: 6px;">Clinical Spec &amp; Key Active</div>
+          <div id="modalActiveSpec" style="font-size: 13.5px; color: var(--accent-sage-hover); font-weight: 600;"></div>
+          <div id="modalUsage" style="font-size: 12.5px; color: var(--text-secondary); margin-top: 6px;"></div>
+        </div>
+
+        <div class="product-tags" id="modalTags"></div>
+
+        <div class="product-footer" style="border-top: 1px solid var(--border-subtle); padding-top: 16px;">
+          <div class="product-price-wrap">
+            <span class="product-price" id="modalPrice" style="font-size: 20px;"></span>
+            <span class="product-size" id="modalSize"></span>
+          </div>
+          <button type="button" class="btn btn-primary" id="modalAddBtn">Add to Bag</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Account / Skin Profile Modal -->
+  <div class="modal" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle" aria-hidden="true" style="width: min(460px, calc(100vw - 32px));">
+    <div class="modal-body">
+      <button type="button" class="close-btn modal-close" id="closeAccountModal" aria-label="Close account profile">&times;</button>
+      <h2 class="drawer-title" id="accountModalTitle" style="margin-bottom: 6px;">Your Skin Profile</h2>
+      <p style="font-size: 13.5px; color: var(--text-secondary); margin-bottom: 18px;">
+        Save your skin type to personalize category sorting and routine defaults.
+      </p>
+      <div class="skin-pills" id="accountSkinPills" style="margin-bottom: 18px;">
+        <button type="button" class="pill-btn" data-skin="Oily">Oily</button>
+        <button type="button" class="pill-btn" data-skin="Dry">Dry</button>
+        <button type="button" class="pill-btn" data-skin="Sensitive">Sensitive</button>
+        <button type="button" class="pill-btn" data-skin="Combination">Combination</button>
+      </div>
+      <div class="skin-selector-box" style="margin-bottom: 16px;">
+        <div style="font-size: 13px; font-weight: 600;">Saved Preference</div>
+        <div id="accountProfileSummary" style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">
+          All Skin Types &middot; Complimentary sample added automatically at checkout.
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary btn-full" id="doneAccountBtn">Apply &amp; Continue Shopping</button>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
